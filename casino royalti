@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Casino Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎰 Casino Online</h1>
+
+<div id="registro">
+
+<h2>Crear cuenta</h2>
+
+<input id="nombre" placeholder="Nombre completo">
+
+<input id="correo" placeholder="Correo">
+
+<input id="telefono" placeholder="Telefono">
+
+<input id="password" type="password" placeholder="Contraseña">
+
+<button onclick="registrar()">
+Registrarse
+</button>
+
+</div>
+
+
+<div id="usuario" style="display:none">
+
+<h2>Bienvenido</h2>
+
+<p id="datos"></p>
+
+<h3>Fichas:</h3>
+
+<h1 id="saldo">
+0
+</h1>
+
+
+<button onclick="jugarDados()">
+🎲 Dados
+</button>
+
+
+<button onclick="ruleta()">
+🎡 Ruleta
+</button>
+
+
+<button onclick="slots()">
+🎰 Slots
+</button>
+
+
+<p id="resultado"></p>
+
+</div>
+
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
+2) style.css
+body{
+
+background:#111;
+color:white;
+font-family:Arial;
+
+}
+
+
+.container{
+
+width:400px;
+margin:auto;
+text-align:center;
+
+}
+
+
+input{
+
+display:block;
+width:90%;
+padding:12px;
+margin:10px;
+
+}
+
+
+button{
+
+padding:12px;
+margin:10px;
+background:#d4af37;
+border:none;
+cursor:pointer;
+
+}
+
+3) app.js
+
+Aquí empieza la lógica:
+
+
+let jugador=null;
+
+
+function registrar(){
+
+
+let nombre=document.getElementById("nombre").value;
+
+let correo=document.getElementById("correo").value;
+
+let telefono=document.getElementById("telefono").value;
+
+let password=document.getElementById("password").value;
+
+
+
+jugador={
+
+nombre,
+correo,
+telefono,
+password,
+
+fichas:1000
+
+};
+
+
+localStorage.setItem(
+"jugador",
+JSON.stringify(jugador)
+);
+
+
+
+mostrarUsuario();
+
+
+}
+
+
+
+function mostrarUsuario(){
+
+
+document.getElementById("registro")
+.style.display="none";
+
+
+document.getElementById("usuario")
+.style.display="block";
+
+
+
+document.getElementById("datos")
+.innerHTML=
+jugador.nombre+
+"<br>"+
+jugador.correo;
+
+
+
+document.getElementById("saldo")
+.innerHTML=
+jugador.fichas;
+
+
+}
+
+
+
+
+function jugarDados(){
+
+
+let apuesta=100;
+
+
+let dado=Math.floor(Math.random()*6)+1;
+
+
+
+if(dado>=4){
+
+jugador.fichas+=apuesta;
+
+resultado("Ganaste 🎉 dado "+dado);
+
+
+}else{
+
+
+jugador.fichas-=apuesta;
+
+resultado("Perdiste 😢 dado "+dado);
+
+
+}
+
+
+actualizar();
+
+
+}
+
+
+
+function ruleta(){
+
+
+let numero=
+Math.floor(Math.random()*37);
+
+
+
+if(numero==7){
+
+jugador.fichas+=500;
+
+resultado(
+"Ruleta ganadora "+numero
+);
+
+
+}else{
+
+
+jugador.fichas-=100;
+
+resultado(
+"Salio "+numero
+);
+
+
+}
+
+
+actualizar();
+
+
+}
+
+
+
+
+function slots(){
+
+
+let simbolos=[
+"🍒",
+"⭐",
+"💎"
+];
+
+
+let a=
+simbolos[
+Math.floor(Math.random()*3)
+];
+
+
+let b=
+simbolos[
+Math.floor(Math.random()*3)
+];
+
+
+let c=
+simbolos[
+Math.floor(Math.random()*3)
+];
+
+
+
+if(a==b && b==c){
+
+jugador.fichas+=1000;
+
+resultado(
+a+b+c+" GANASTE"
+);
+
+
+}else{
+
+
+jugador.fichas-=100;
+
+resultado(
+a+b+c
+);
+
+
+}
+
+
+actualizar();
+
+}
+
+
+
+function actualizar(){
+
+
+localStorage.setItem(
+"jugador",
+JSON.stringify(jugador)
+);
+
+
+document.getElementById("saldo")
+.innerHTML=
+jugador.fichas;
+
+
+}
+
+
+
+function resultado(texto){
+
+document.getElementById("resultado")
+.innerHTML=texto;
+
+}
